@@ -22,7 +22,7 @@ class Solution():
         # Then, we need to get the 3 most common elements 
         # This can equivalently be done by heapsorting / priority queue sorting
         # a dictionary with a maxheap
-        top_three: list[int] = [ key for (key, val) in freq_counter.most_common(3) ]
+        top_three: list[int] = [ id_ for (id_, freq) in freq_counter.most_common(3) ]
 
         # Multiply the top 3 together 
         ans: int = 1
