@@ -59,10 +59,7 @@ class Solution():
                 total_distance += local_distance
 
         return total_distance
-
-
-
-        
+    
 def main():
     path_to_input: str = os.path.join(os.path.dirname(__file__), "./input.txt")
     solution: Solution = Solution(path_to_input)
