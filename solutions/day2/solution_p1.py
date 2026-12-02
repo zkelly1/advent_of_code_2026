@@ -1,5 +1,4 @@
 import os
-from collections import Counter
 
 class Solution():
     # Load in the lines of the file as the input
