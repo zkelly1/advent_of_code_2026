@@ -45,24 +45,18 @@ class Solution():
         horizontal_iterations: int = self.width - window_size
 
         # Scan through the map
-        for v in range(vertical_iterations):
-            for h in range(horizontal_iterations): 
+        for v in range(vertical_iterations + 1):
+            for h in range(horizontal_iterations + 1): 
                 # Get the coords for this iteration
-
                 top_left: list[int] = [v, h]
-                top_right: list[int] = [v, window_size]
+                top_right: list[int] = [v, h + window_size - 1]
     
-                bottom_left: list[int] = [window_size, 0]
-                bottom_right: list[int] = [v + 1, window_size]
-
+                bottom_left: list[int] = [v + window_size - 1, h]
+                bottom_right: list[int] = [v + window_size - 1, h + window_size - 1]
 
                 # If we are in a square, then increment the count 
-                if(all(self.map_[y][x] == self.TREE for (y, x) in (top_left, bottom_right))):
+                if(all(self.map_[y][x] == self.TREE for (y, x) in (top_left, top_right, bottom_left, bottom_right))):
                     squares += 1 
-
-
-                
-
 
         return squares
 
@@ -72,7 +66,7 @@ class Solution():
         total_squares: int = 0
 
         # Let's now figure out the list of window sizes we will apply to the grid 
-        window_sizes: range = range(2, self.height)
+        window_sizes: range = range(2, self.height + 1)
 
         # Sweep the grid per kernel size
         for window_size in window_sizes:
