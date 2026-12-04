@@ -79,8 +79,6 @@ class Solution():
         # Iterate through the barcodes and find 
         # the minimum number for each of them 
         for barcode_idx, barcode in enumerate(self.barcodes):
-            print(f"Barcode: {barcode_idx + 1} / {len(self.barcodes)}")
-
             local_instructions: int = self.compress_barcode(barcode)
 
             total_instructions += local_instructions
