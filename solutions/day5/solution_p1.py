@@ -29,25 +29,51 @@ class Solution():
 
             # Get the items at this current level
             for _ in range(level_size):
-                current_value: int = deque.popleft()
+                current_value: int = queue.popleft()
 
                 # Build the next level
                 for instruction in self.instructions:
+                    neighbor: int | None = None
 
+                    # If the instruction is [*A]
                     if(instruction.startswith("*")):
-                        pass 
+                        a: str = instruction[1:]
+                        neighbor = current_value * int(a) 
 
+                    # If the instruction is [/A]
                     elif(instruction.startswith("/")):
-                        pass 
+                        a: str = instruction[1:]
+                        neighbor = current_value // int(a)
 
+                    # If the instruction is A->B
                     elif("->" in instruction):
-                        pass 
+                        delimeter_idx: int = instruction.find("-")
 
+                        a: str = instruction[:delimeter_idx]
+                        b: str = instruction[delimeter_idx + 2:]
+
+                        neighbor = int(str(current_value).replace(a, b))
+
+                    # If the instruction is oct
                     elif(instruction == "oct"):
-                        pass 
-
+                        neighbor = int(oct(current_value)[2:]) 
+                    
+                    # IF the instruction is bksp
                     elif(instruction == "bksp"):
-                        pass 
+                        neighbor = 0 if len(str(current_value)) == 1 else int(str(current_value)[:-1]) 
+                    
+                    # If it is just the value [A]
+                    else:
+                        if(current_value == 0):
+                            neighbor = int(instruction)
+                        
+                        else:
+                            neighbor = int(f"{current_value}{instruction}")
+            
+                    assert neighbor is not None, f"neighbor has not been set"
+
+                    # Append this neighbor to the search queue
+                    queue.append(neighbor)
 
         
         # Everything in the queue at this time is the 
